@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.16)
+project(Labs CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(TaskOne TaskOne/main.cpp)
+add_executable(TaskThree TaskThree/main.cpp)
+add_executable(TaskFour TaskFour/main.cpp)
+add_executable(TaskFive TaskFive/main.cpp TaskFive/mymath.cpp)
+
+foreach (task TaskOne TaskThree TaskFour TaskFive)
+    if (MINGW)
+        target_link_options(${task} PRIVATE -static)
+    elseif (MSVC)
+        target_compile_options(${task} PRIVATE /utf-8)
+    endif ()
+endforeach ()
